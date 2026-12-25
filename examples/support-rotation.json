@@ -1,0 +1,47 @@
+{
+  "title": "24-hour support rotation",
+  "start_date": "2026-11-02",
+  "days": 7,
+  "rules": {
+    "min_rest_minutes": 720,
+    "max_consecutive_work_days": 4,
+    "max_consecutive_days_off": 3,
+    "forbidden_transitions": [
+      {
+        "from": "On call",
+        "to": "Evening"
+      }
+    ]
+  },
+  "people": [
+    {"name":"Camille","size":1,"min_days":2,"max_days":5,"unavailable":["1-night","2-night"]},
+    {"name":"Sofía","size":1,"min_days":2,"max_days":5,"unavailable":["3-day"]},
+    {"name":"Amélie","size":1,"min_days":2,"max_days":5,"unavailable":[]},
+    {"name":"Gabriel","size":1,"min_days":2,"max_days":5,"unavailable":[]},
+    {"name":"Noura","size":1,"min_days":2,"max_days":5,"unavailable":[]},
+    {"name":"Léo","size":1,"min_days":2,"max_days":5,"unavailable":[]}
+  ],
+  "shifts": [
+    {"id":"1-day","label":"Day","date":"2026-11-02","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"1-eve","label":"Evening","date":"2026-11-02","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"1-night","label":"On call","date":"2026-11-02","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"2-day","label":"Day","date":"2026-11-03","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"2-eve","label":"Evening","date":"2026-11-03","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"2-night","label":"On call","date":"2026-11-03","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"3-day","label":"Day","date":"2026-11-04","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"3-eve","label":"Evening","date":"2026-11-04","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"3-night","label":"On call","date":"2026-11-04","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"4-day","label":"Day","date":"2026-11-05","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"4-eve","label":"Evening","date":"2026-11-05","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"4-night","label":"On call","date":"2026-11-05","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"5-day","label":"Day","date":"2026-11-06","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"5-eve","label":"Evening","date":"2026-11-06","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"5-night","label":"On call","date":"2026-11-06","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"6-day","label":"Day","date":"2026-11-07","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"6-eve","label":"Evening","date":"2026-11-07","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"6-night","label":"On call","date":"2026-11-07","start_time":"22:00","end_time":"06:00","required":1},
+    {"id":"7-day","label":"Day","date":"2026-11-08","start_time":"06:00","end_time":"14:00","required":1},
+    {"id":"7-eve","label":"Evening","date":"2026-11-08","start_time":"14:00","end_time":"22:00","required":1},
+    {"id":"7-night","label":"On call","date":"2026-11-08","start_time":"22:00","end_time":"06:00","required":1}
+  ]
+}

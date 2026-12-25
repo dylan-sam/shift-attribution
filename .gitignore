@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.test-deps/
+_site/
+schedule.csv
+horaires.xls
+horaires_gui.xls
+Backup/
+MJF_Generateur_Horaire/

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Shift Planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-solver="browser">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Shift Planner</div>
+      <div class="file-actions">
+        <button type="button" id="new-project">New project</button>
+        <button type="button" id="open-project">Open JSON</button>
+        <button type="button" id="save-project">Save JSON</button>
+        <input type="file" id="project-file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="project-header">
+      <div class="project-heading">
+        <p id="date-range" class="date-range"></p>
+        <h1 id="project-heading">Shift plan</h1>
+      </div>
+      <button type="button" id="solve" class="primary">Generate schedule</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-labelledby="settings-heading">
+        <section class="side-section">
+          <h2 id="settings-heading">Project settings</h2>
+          <label for="title">Project name</label>
+          <input id="title" type="text" autocomplete="off">
+          <div class="form-grid">
+            <div>
+              <label for="start-date">Start date</label>
+              <input id="start-date" type="date">
+            </div>
+            <div>
+              <label for="days">Days</label>
+              <input id="days" type="number" min="1" step="1" required>
+            </div>
+          </div>
+        </section>
+        <section class="side-section">
+          <h2>Scheduling rules</h2>
+          <label for="rest">Minimum rest (minutes)</label>
+          <input id="rest" type="number" min="0" step="1" required>
+          <label for="max-work">Maximum consecutive workdays</label>
+          <input id="max-work" type="number" min="0" step="1" placeholder="No limit">
+          <label for="max-off">Maximum consecutive days off</label>
+          <input id="max-off" type="number" min="0" step="1" placeholder="No limit">
+          <details id="advanced-rules">
+            <summary>Advanced rules</summary>
+            <label for="time-limit">Solver time limit (seconds)</label>
+            <input id="time-limit" type="number" min="0.001" step="any" value="30" required>
+            <h3>Forbidden next-day transitions</h3>
+            <p class="hint">Use the exact shift labels.</p>
+            <datalist id="shift-labels"></datalist>
+            <div id="transitions"></div>
+            <button type="button" id="add-transition" class="small">Add transition</button>
+          </details>
+        </section>
+        <section class="side-section">
+          <h2>Examples</h2>
+          <label for="example" class="sr-only">Example project</label>
+          <select id="example">
+            <option value="community-clinic">Community clinic</option>
+            <option value="support-rotation">24-hour support rotation</option>
+            <option value="festival">Montreux-inspired festival</option>
+          </select>
+          <button type="button" id="load-example" class="load-example">Load example</button>
+        </section>
+        <div id="solver-mode" class="solver-mode">Checking solver…</div>
+      </aside>
+
+      <section class="board" aria-label="Schedule workspace">
+        <div class="tabs" role="tablist" aria-label="Workspace views">
+          <button type="button" id="shifts-tab" role="tab" aria-selected="true" aria-controls="shifts-panel">Shifts <span id="shift-count"></span></button>
+          <button type="button" id="people-tab" role="tab" aria-selected="false" aria-controls="people-panel" tabindex="-1">People <span id="people-count"></span></button>
+          <button type="button" id="schedule-tab" role="tab" aria-selected="false" aria-controls="schedule-panel" tabindex="-1">Schedule</button>
+        </div>
+        <section id="shifts-panel" role="tabpanel" aria-labelledby="shifts-tab">
+          <div class="panel-header">
+            <div><h2>Shifts</h2><p class="hint">Earlier end times count as the following day.</p></div>
+            <button type="button" id="add-shift">Add shift</button>
+          </div>
+          <p id="no-shifts" class="empty" hidden>Add a shift to enter its hours and staffing requirement.</p>
+          <div class="table-scroll" id="shift-table">
+            <table>
+              <caption class="sr-only">Shift editing</caption>
+              <thead><tr><th scope="col">Label</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Staff</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+              <tbody id="shifts"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="people-panel" role="tabpanel" aria-labelledby="people-tab" hidden>
+          <div class="panel-header">
+            <div><h2>People and groups</h2><p class="hint">Group members share the same schedule.</p></div>
+            <button type="button" id="add-person">Add person or group</button>
+          </div>
+          <p id="no-people" class="empty" hidden>Add a person or group to set availability and workday limits.</p>
+          <div class="table-scroll" id="people-table">
+            <table>
+              <caption class="sr-only">People and groups editing</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Size</th><th scope="col">Min days</th><th scope="col">Max days</th><th scope="col">Availability</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+              <tbody id="people"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="schedule-panel" role="tabpanel" aria-labelledby="schedule-tab" hidden>
+          <div class="panel-header">
+            <div><h2>Schedule</h2><p class="hint" id="schedule-summary"></p></div>
+            <button type="button" id="save-csv" disabled>Download CSV</button>
+          </div>
+          <p id="no-schedule" class="empty">Generate a schedule to see assignments here.</p>
+          <div id="schedule-content" hidden>
+            <div class="table-scroll">
+              <table class="results-table">
+                <caption class="sr-only">Shift assignments</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Shift</th><th scope="col">Staffed</th><th scope="col">Assigned people</th></tr></thead>
+                <tbody id="schedule-rows"></tbody>
+              </table>
+            </div>
+            <details class="workload">
+              <summary>Workload by person or group</summary>
+              <div class="table-scroll">
+                <table class="results-table">
+                  <caption class="sr-only">Workday totals</caption>
+                  <thead><tr><th scope="col">Person or group</th><th scope="col">Size</th><th scope="col">Worked days</th></tr></thead>
+                  <tbody id="workload-rows"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="availability-dialog" aria-labelledby="availability-heading">
+    <form method="dialog">
+      <div class="dialog-header">
+        <h2 id="availability-heading">Shift availability</h2>
+        <p class="hint" id="availability-hint">Select the shifts this person or group cannot work.</p>
+      </div>
+      <div id="availability-options" aria-describedby="availability-hint"></div>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button class="primary" value="save">Save availability</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

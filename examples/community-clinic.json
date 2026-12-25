@@ -1,0 +1,26 @@
+{
+  "title": "Community clinic",
+  "start_date": "2026-09-14",
+  "days": 3,
+  "rules": {
+    "min_rest_minutes": 660,
+    "max_consecutive_work_days": 2,
+    "max_consecutive_days_off": null,
+    "forbidden_transitions": []
+  },
+  "people": [
+    {"name":"Élodie","size":1,"min_days":1,"max_days":null,"unavailable":["wed-am"]},
+    {"name":"Inès","size":1,"min_days":1,"max_days":2,"unavailable":[]},
+    {"name":"Noémie & André","size":2,"min_days":1,"max_days":2,"unavailable":["mon-am"]},
+    {"name":"Zoë","size":1,"min_days":1,"max_days":null,"unavailable":[]},
+    {"name":"Benoît","size":1,"min_days":0,"max_days":null,"unavailable":[]},
+    {"name":"Maya","size":1,"min_days":0,"max_days":null,"unavailable":["tue-pm"]}
+  ],
+  "shifts": [
+    {"id":"mon-am","label":"Accueil","date":"2026-09-14","start_time":"08:00","end_time":"13:00","required":2},
+    {"id":"mon-pm","label":"Consultations","date":"2026-09-14","start_time":"13:00","end_time":"18:00","required":2},
+    {"id":"tue-am","label":"Accueil","date":"2026-09-15","start_time":"08:00","end_time":"13:00","required":2},
+    {"id":"tue-pm","label":"Consultations","date":"2026-09-15","start_time":"13:00","end_time":"18:00","required":2},
+    {"id":"wed-am","label":"Accueil","date":"2026-09-16","start_time":"08:00","end_time":"13:00","required":3}
+  ]
+}
