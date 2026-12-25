@@ -27,11 +27,24 @@ function status(message = "", kind = "") {
   get("status").hidden = !message;
 }
 
+function showSolveProgress(percent, estimated = false) {
+  const progress = get("solve-progress");
+  progress.hidden = percent === undefined;
+  if (progress.hidden) return;
+  const text = (estimated ? "Estimated " : "") + percent + "%";
+  progress.textContent = text;
+  progress.setAttribute("aria-valuenow", String(percent));
+  progress.setAttribute("aria-valuetext", text);
+}
+
 function edit() {
   revision += 1;
   modified = true;
   if (result) renderResult();
-  if (!solveInProgress) status();
+  if (!solveInProgress) {
+    status();
+    showSolveProgress();
+  }
 }
 
 function updateHeading() {
@@ -327,6 +340,7 @@ function replaceProject(next) {
   revision += 1;
   modified = false;
   status();
+  if (!solveInProgress) showSolveProgress();
   renderResult();
   renderProject();
   activateTab("shifts");
@@ -394,6 +408,7 @@ async function solveProject() {
     get("time-limit").focus();
     get("time-limit").reportValidity();
     status("Enter a positive solver time limit.", "invalid");
+    showSolveProgress();
     return;
   }
   const submittedRevision = revision;
@@ -403,6 +418,20 @@ async function solveProject() {
   status(mode === "local" ? "Looking for a feasible schedule…" : "Starting the browser solver and looking for a schedule…");
   renderResult(undefined, "Looking for a feasible schedule…");
   activateTab("schedule");
+
+  // SciPy's MILP call provides no completion percentage. Estimate five
+  // points for each twentieth of the selected time limit. Keep the counter
+  // below 100 until the solver returns a result for this project.
+  let percent = 0;
+  let completed = false;
+  showSolveProgress(percent, true);
+  const stepMs = Math.max(100, Math.min(seconds * 50, 2 ** 31 - 1));
+  const progressTimer = window.setInterval(() => {
+    percent += 5;
+    showSolveProgress(percent, true);
+    if (percent === 95) window.clearInterval(progressTimer);
+  }, stepMs);
+
   try {
     const response = await requestSolve({ project, time_limit: seconds });
     if (submittedRevision !== revision) {
@@ -412,10 +441,13 @@ async function solveProject() {
     }
     renderResult(response, response.message);
     status(response.message, response.status);
+    completed = ["feasible", "infeasible", "limit"].includes(response.status);
   } catch (error) {
     renderResult();
     status(error.message || "Could not generate a schedule.", "error");
   } finally {
+    window.clearInterval(progressTimer);
+    showSolveProgress(completed ? 100 : undefined);
     solveInProgress = false;
     get("solve").disabled = false;
     get("solve").textContent = "Generate schedule";

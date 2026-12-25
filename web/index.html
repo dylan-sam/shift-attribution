@@ -28,7 +28,11 @@
         <p id="date-range" class="date-range"></p>
         <h1 id="project-heading">Shift plan</h1>
       </div>
-      <button type="button" id="solve" class="primary">Generate schedule</button>
+      <div class="project-actions">
+        <span id="solve-progress" class="solve-progress" role="progressbar" aria-label="Schedule calculation"
+          aria-valuemin="0" aria-valuemax="100" hidden></span>
+        <button type="button" id="solve" class="primary">Generate schedule</button>
+      </div>
     </div>
     <p id="status" class="status" role="status" aria-live="polite" hidden></p>
 

@@ -20,6 +20,8 @@ The launcher opens the GUI in your browser and solves locally with SciPy's mixed
 3. Add people or groups with their minimum and maximum workdays. Use each person's availability control to select the shifts they cannot work.
 4. Choose **Generate schedule**. Review the assignments and workday totals, then download the CSV or save the project as JSON.
 
+While a schedule is being computed, the estimated percentage advances in 5-point steps against the **Solver time limit (seconds)** in **Scheduling rules → Advanced rules**. It holds at 95% until the solver returns, and a quick solve can go straight to 100%.
+
 ## Examples
 
 | Project | What it demonstrates |
