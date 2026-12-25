@@ -1,6 +1,6 @@
 # Shift Planner
 
-Assign people or groups to shifts with binary integer programming. The project started as a Montreux Jazz Festival scheduler and now accepts staffing requirements, availability, and scheduling rules in a shared UTF-8 JSON format.
+Assign people or groups to shifts with binary integer programming. The project started as a Montreux Jazz Festival workshift scheduler, written in Matlab a few years ago, and now accepts staffing requirements, availability, and scheduling rules in a shared UTF-8 JSON format thanks to AI assistance.
 
 [Open Shift Planner in your browser](https://dylan-sam.github.io/shift-attribution/)
 
