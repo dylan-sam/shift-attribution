@@ -16,7 +16,7 @@
 body { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
-button {
+button, .project-link {
   border: 1px solid #cbd8cf;
   border-radius: 7px;
   background: var(--panel);
@@ -56,10 +56,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   border-radius: 4px;
   background: radial-gradient(circle, #aee2bf 1.2px, transparent 1.6px) 0.12rem 0.06rem / 0.37rem 0.34rem;
 }
-.file-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-.file-actions button { color: #f3f9f5; background: transparent; border-color: #59756a; }
-.file-actions button:hover { background: #285341; }
-.file-actions button:focus-visible { outline-color: #aee2bf; }
+.file-actions, .save-actions { display: flex; gap: 0.45rem; }
+.file-actions { flex-wrap: wrap; }
+.file-actions :is(button, .project-link) { color: #f3f9f5; background: transparent; border-color: #59756a; }
+.file-actions :is(button, .project-link):hover { background: #285341; }
+.file-actions :is(button, .project-link):focus-visible { outline: 2px solid #aee2bf; outline-offset: 2px; }
+.project-link { text-decoration: none; }
 .project-header {
   display: flex;
   align-items: end;
