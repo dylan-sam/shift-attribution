@@ -97,21 +97,21 @@
         </div>
         <section id="shifts-panel" role="tabpanel" aria-labelledby="shifts-tab">
           <div class="panel-header">
-            <div><h2>Shifts</h2><p class="hint">Earlier end times count as the following day.</p></div>
+            <div><h2>Shifts</h2><p class="hint">If the end time is earlier than the start time, the app treats the shift as overnight. For example, a Friday shift from 22:00 to 06:00 ends at 06:00 on Saturday, but is counted as a Friday shift.</p></div>
             <button type="button" id="add-shift">Add shift</button>
           </div>
           <p id="no-shifts" class="empty" hidden>Add a shift to enter its hours and staffing requirement.</p>
           <div class="table-scroll" id="shift-table">
             <table>
               <caption class="sr-only">Shift editing</caption>
-              <thead><tr><th scope="col">Label</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Staff</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+              <thead><tr><th scope="col">Label</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Staff needed</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
               <tbody id="shifts"></tbody>
             </table>
           </div>
         </section>
         <section id="people-panel" role="tabpanel" aria-labelledby="people-tab" hidden>
           <div class="panel-header">
-            <div><h2>People and groups</h2><p class="hint">Group members share the same schedule.</p></div>
+            <div><h2>People and groups</h2><p class="hint">Set up the list of staff and their availability. You can add people (Size = 1) or groups of people (Size > 1) that must share the same schedule.</p></div>
             <button type="button" id="add-person">Add person or group</button>
           </div>
           <p id="no-people" class="empty" hidden>Add a person or group to set availability and workday limits.</p>
